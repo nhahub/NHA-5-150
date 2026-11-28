@@ -1,0 +1,46 @@
+{
+  "task": "M4-T04",
+  "status": "BASELINE_ONLY",
+  "reason": "No current-window CSV supplied/found. Data files are gitignored in this repo, so a fresh clone cannot run a live window. Baselines and pre-registered thresholds were exported to m4_t04_thresholds.json; re-run with --current/--reference on a machine that has the data.",
+  "baselines": {
+    "track_3a": {
+      "brier": 0.15641,
+      "log_loss": 0.48988,
+      "roc_auc": 0.5899,
+      "ece": 0.00579,
+      "benchmark_roc_auc": 0.5967,
+      "train_base_rate": 0.1935,
+      "test_n": 19958
+    },
+    "track_3b_r1": {
+      "s_rmse": 0.12781,
+      "s_mae": 0.1081,
+      "s_r2": 0.7419,
+      "profit_unit_mae": 1.734,
+      "profit_unit_rmse": 6.3733,
+      "cv_s_rmse": 0.12967,
+      "cv_profit_unit_mae": 1.8337,
+      "rule_t1_rmse_limit": 0.14912342598019734,
+      "rule_t1_r2_limit": 0.6593742810367285,
+      "test_n_r1": 6176
+    },
+    "optimizer": {
+      "lane1_profit_per_unit": -1.4421,
+      "lane1_ci95": [
+        -3.2437,
+        0.3666
+      ],
+      "lane1_verdict": "inconclusive",
+      "lane2_profit_per_unit_simulated": 1.7838,
+      "lane2_share_below_cv_mae_pct": 70.09,
+      "r0_share_pct": 69.06,
+      "confidence_low_share_r1_pct": 84.12,
+      "confidence_moderate_share_r1_pct": 15.88
+    },
+    "prediction": {
+      "oof_proba_train_r1_mean": 0.22806121367516782,
+      "oof_proba_train_r1_std": 0.05097454342856132
+    }
+  },
+  "global_caveat": "Advisory estimate. The observed-data backtest was inconclusive; see the validation report."
+}

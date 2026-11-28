@@ -1,0 +1,104 @@
+{
+  "task": "M4-T04",
+  "kind": "real_data_check",
+  "n_checks": 19,
+  "n_failed": 0,
+  "checks": [
+    {
+      "check": "proba file has the 19,958 test rows, all split=test",
+      "pass": true,
+      "detail": "n=19958"
+    },
+    {
+      "check": "no missing probabilities; all in [0, 1]",
+      "pass": true,
+      "detail": "range=[0.0699, 0.4235]"
+    },
+    {
+      "check": "predicted-positive rate @ 0.20 reproduces M3-T01 (41.15%)",
+      "pass": true,
+      "detail": "got 41.15%"
+    },
+    {
+      "check": "predicted-positive rate @ 0.30 reproduces M3-T01 (2.46%)",
+      "pass": true,
+      "detail": "got 2.46%"
+    },
+    {
+      "check": "predicted-positive rate @ 0.50 reproduces M3-T01 (0.0%)",
+      "pass": true,
+      "detail": "got 0.00%"
+    },
+    {
+      "check": "every confidence row joins to a probability",
+      "pass": true,
+      "detail": "6176 rows"
+    },
+    {
+      "check": "mean probability on R1 rows reproduces M3-T07 test_r1 value (0.22642)",
+      "pass": true,
+      "detail": "got 0.22642"
+    },
+    {
+      "check": "confidence file has the 6,176 test R1 rows, all recommended",
+      "pass": true,
+      "detail": "n=6176"
+    },
+    {
+      "check": "confidence mix reproduces M3-T12 test R1 (Low 84.12% / Moderate 15.88%)",
+      "pass": true,
+      "detail": "Low=84.12%, Moderate=15.88%"
+    },
+    {
+      "check": "flag share low_history_3a reproduces M3-T12 (16.35%)",
+      "pass": true,
+      "detail": "got 16.35%"
+    },
+    {
+      "check": "flag share limited_depth_category reproduces M3-T12 (19.28%)",
+      "pass": true,
+      "detail": "got 19.28%"
+    },
+    {
+      "check": "flag share support_edge reproduces M3-T12 (77.75%)",
+      "pass": true,
+      "detail": "got 77.75%"
+    },
+    {
+      "check": "flag share critical_tier reproduces M3-T12 (0.1%)",
+      "pass": true,
+      "detail": "got 0.10%"
+    },
+    {
+      "check": "flag share near_tie reproduces M3-T12 (96.97%)",
+      "pass": true,
+      "detail": "got 96.97%"
+    },
+    {
+      "check": "weakest-link rule holds on every row (Low iff any flag)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "no 'High' confidence level exists (by M3-T12 design)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "global caveat present on every row",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "evaluate_window on the real test window reports OK (no false alerts)",
+      "pass": true,
+      "detail": "status=OK, fired=[]"
+    },
+    {
+      "check": "R0 share reproduces M3-T11 test value (69.06%)",
+      "pass": true,
+      "detail": "got 69.06%"
+    }
+  ],
+  "scope_note": "Part 2 (labelled recomputation) skipped: cleaned_dataset.csv not present."
+}
