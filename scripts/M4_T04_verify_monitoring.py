@@ -208,9 +208,10 @@ def main() -> int:
     # thresholds file export (deliverable of this task)
     out = mon.export_thresholds()
     payload = json.loads(Path(out).read_text(encoding="utf-8"))
+    from src.mlflow_utils import to_repo_relative_path
     check("Thresholds JSON exported with baselines, thresholds and labelling rule",
           payload["task"] == "M4-T04" and "track_3b_r1" in payload["thresholds"]
-          and payload["business_labelling"]["combined_total"] is None, str(out))
+          and payload["business_labelling"]["combined_total"] is None, to_repo_relative_path(out))
 
     n_fail = sum(1 for c in checks if not c["pass"])
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
