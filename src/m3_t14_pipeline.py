@@ -28,10 +28,12 @@ import pandas as pd
 
 from src.config import (
     CLEANED_DATASET_PATH,
+    DATA_PROCESSED,
     INFERENCE_DEFAULTS_PATH,
     INVENTORY_SNAPSHOT_PATH,
     MODEL_READY_M2_DATASET_PATH,
     PREPROCESSOR_PATH,
+    RISK_BAND_EDGES_PATH,
 )
 
 TRAIN_END_DATE = "2024-08-07"
@@ -676,27 +678,50 @@ def simulate(
     }
 
 
+@lru_cache(maxsize=1)
+def load_risk_band_edges(path: Optional[Path] = None) -> Dict[str, Any]:
+    """Loads training-only relative risk band cutoffs (P50, P80, P95) from JSON."""
+    target = Path(path) if path is not None else RISK_BAND_EDGES_PATH
+    if not target.exists():
+        oof = pd.read_csv(DATA_PROCESSED / "track_3a_oof_train_v2.csv")
+        pcol = [c for c in oof.columns if "proba" in c.lower()][0]
+        p50, p80, p95 = [float(x) for x in np.quantile(oof[pcol].to_numpy(dtype=float), [0.50, 0.80, 0.95])]
+        payload = {
+            "rule": "Relative risk bands: Lower (<= P50), Typical (P50-P80), Elevated (P80-P95), Highest (> P95) of training-period OOF predicted spoilage probabilities.",
+            "source_file": "data/processed/track_3a_oof_train_v2.csv",
+            "train_end_date": TRAIN_END_DATE,
+            "training_row_count": int(len(oof)),
+            "edges": {"p50": p50, "p80": p80, "p95": p95},
+            "labels": ["Lower", "Typical", "Elevated", "Highest"],
+        }
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+        return payload
+    return json.loads(target.read_text(encoding="utf-8"))
+
+
 def _risk_band(spoil_proba: float) -> str:
-    if spoil_proba >= 0.70:
-        return "Critical"
-    if spoil_proba >= 0.50:
-        return "High"
-    if spoil_proba >= 0.25:
-        return "Medium"
-    return "Low"
+    edges = load_risk_band_edges()["edges"]
+    if spoil_proba > float(edges["p95"]):
+        return "Highest"
+    if spoil_proba > float(edges["p80"]):
+        return "Elevated"
+    if spoil_proba > float(edges["p50"]):
+        return "Typical"
+    return "Lower"
 
 
 def manager_view_table(snapshot_df: pd.DataFrame, mode: str = "real") -> Dict[str, Any]:
     """
     Formats the Manager View (Smart_Shelf_Project_Documentation.md Sections 5.4 & 5.8):
-      - summary_strip: batches_today, high_or_critical_risk_count,
+      - summary_strip: batches_today, highest_risk_band_count,
         estimated_value_at_risk_sim, global_caveat
-      - table: Product, Days left, Stock, Spoil chance, Recommended discount tier + %,
+      - table: Product, Days left, Stock, Spoil chance, Recommended discount level + %,
         Confidence, simulated profit estimate, top factors, and caveat.
     """
     res = run_pipeline(snapshot_df, mode=mode)
     risk_bands = [_risk_band(float(p)) for p in res["spoil_proba"]]
-    is_high_crit = np.array([rb in ("High", "Critical") for rb in risk_bands], dtype=bool)
+    is_highest = np.array([rb == "Highest" for rb in risk_bands], dtype=bool)
     value_at_risk_sim = float(
         np.sum(
             res["spoil_proba"].to_numpy(dtype=float)
@@ -732,7 +757,8 @@ def manager_view_table(snapshot_df: pd.DataFrame, mode: str = "real") -> Dict[st
 
     summary_strip = {
         "batches_today": int(len(table)),
-        "high_or_critical_risk_count": int(is_high_crit.sum()),
+        "highest_risk_band_count": int(is_highest.sum()),
+        "high_or_critical_risk_count": int(is_highest.sum()),
         "estimated_value_at_risk_sim": round(value_at_risk_sim, 2),
         "r1_batches_count": int((res["region"] == "R1").sum()),
         "r0_batches_count": int((res["region"] == "R0").sum()),
