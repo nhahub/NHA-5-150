@@ -276,8 +276,9 @@ def audit_model(key: str, spec: dict, canon: dict) -> dict:
     result["run_id_matches"] = meta.get("mlflow_run_id") == spec["original_run_id"]
     result["git_commit_in_json"] = meta.get("git_commit")
     result["joblib_exists"] = spec["model_joblib"].exists()
+    from src.mlflow_utils import to_repo_relative_path
     result["artifacts"] = [
-        {"path": str(p), "exists": Path(p).exists()} for p in spec["artifacts"]
+        {"path": to_repo_relative_path(p), "exists": Path(p).exists()} for p in spec["artifacts"]
     ]
     result["checks"] = {
         "n_features": len(feats),
@@ -376,8 +377,10 @@ def main() -> int:
           f"COMPACT={len(canon.get('TRACK_3A_FEATURES_COMPACT', []))}, "
           f"TRACK_3B={len(canon.get('TRACK_3B_FEATURES', []))} (+ oof_proba = 44 for 3B)")
 
+    from src.config import MLFLOW_TRACKING_DIR
+    from src.mlflow_utils import to_repo_relative_path
     manifest = {"task": "M4-T01", "author": args.author, "mode": "live" if live else "check-only",
-                "tracking_uri": MLFLOW_TRACKING_URI, "models": {}, "status": "unknown"}
+                "tracking_uri": to_repo_relative_path(MLFLOW_TRACKING_DIR), "models": {}, "status": "unknown"}
     any_error = False
     for key, spec in FINAL_MODELS.items():
         audit = audit_model(key, spec, canon)
