@@ -78,7 +78,7 @@ RISK_STYLE = {
     "High": "background-color:#ff8a65;color:#111",
     "Critical": "background-color:#d84315;color:#fff;font-weight:bold",
 }
-CONF_ICON = {"Moderate": "🟡", "High": "✅", "Medium": "🟡", "Low": "⚠️", "No recommendation": "➖"}
+CONF_ICON = {"Moderate": "🟡", "Low": "⚠️", "No recommendation": "➖"}
 CONF_STYLE = {
     "Moderate": "background-color:#fff59d;color:#111",
     "Low": "background-color:#cfd8dc;color:#111;font-style:italic;font-weight:bold",
