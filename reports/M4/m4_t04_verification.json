@@ -1,0 +1,112 @@
+{
+  "task": "M4-T04",
+  "n_checks": 21,
+  "n_failed": 0,
+  "checks": [
+    {
+      "check": "Baselines loaded from repo JSONs (not fallbacks)",
+      "pass": true,
+      "detail": "{'track_3a': 'reports/M3/m3_t01_results_summary.json -> test.model_metrics', 'track_3b_r1': 'reports/M3/m3_t07_results_summary.json -> test_r1_metrics', 'optimizer': 'reports/M3/m3_t11_results_summary.json -> lane1 / lane2', 'prediction': 'fallback_constants'}"
+    },
+    {
+      "check": "Track 3A test baselines match M3-T13",
+      "pass": true,
+      "detail": "{'brier': 0.15641, 'log_loss': 0.48988, 'roc_auc': 0.5899, 'ece': 0.00579, 'benchmark_roc_auc': 0.5967, 'train_base_rate': 0.1935, 'test_n': 19958}"
+    },
+    {
+      "check": "Track 3B test R1 baselines match M3-T13",
+      "pass": true,
+      "detail": "{'s_rmse': 0.12781, 's_mae': 0.1081, 's_r2': 0.7419, 'profit_unit_mae': 1.734, 'profit_unit_rmse': 6.3733, 'cv_s_rmse': 0.12967, 'cv_profit_unit_mae': 1.8337, 'rule_t1_rmse_limit': 0.14912342598019734, 'rule_t1_r2_limit': 0.6593742810367285, 'test_n_r1': 6176}"
+    },
+    {
+      "check": "Track 3B CRITICAL limits == pre-registered Rule T1 limits",
+      "pass": true,
+      "detail": "rmse_limit=0.14912342598019734, r2_limit=0.6593742810367285"
+    },
+    {
+      "check": "PSI ~ 0 for identical distributions",
+      "pass": true,
+      "detail": "PSI=0.0083"
+    },
+    {
+      "check": "PSI > 0.25 (CRITICAL band) for a 1.5-sigma shift",
+      "pass": true,
+      "detail": "PSI=2.0570"
+    },
+    {
+      "check": "KS D small for identical, large + significant for shifted",
+      "pass": true,
+      "detail": "D_same=0.021, D_shift=0.563"
+    },
+    {
+      "check": "TVD = 0 for identical shares, = 1 for disjoint shares",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "ROC-AUC: perfect ranking = 1.0, reversed = 0.0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "Track 3A metrics: perfect probabilities give Brier ~0 and log loss ~0",
+      "pass": true,
+      "detail": "{'n': 4, 'brier': 0.0, 'log_loss': 0.0, 'roc_auc': 1.0, 'ece': 0.0, 'observed_rate': 0.5, 'mean_proba': 0.5}"
+    },
+    {
+      "check": "Track 3B metrics: perfect predictions give RMSE 0 and R^2 1",
+      "pass": true,
+      "detail": "{'n': 3, 's_rmse': 0.0, 's_mae': 0.0, 's_r2': 1.0}"
+    },
+    {
+      "check": "Track 3B alert: RMSE 0.128 -> OK",
+      "pass": true,
+      "detail": "got OK"
+    },
+    {
+      "check": "Track 3B alert: RMSE 0.14 -> WARN",
+      "pass": true,
+      "detail": "got WARN"
+    },
+    {
+      "check": "Track 3B alert: RMSE 0.16 -> CRITICAL",
+      "pass": true,
+      "detail": "got CRITICAL"
+    },
+    {
+      "check": "Track 3A alert: Brier 0.17 (test 0.15641) -> CRITICAL",
+      "pass": true,
+      "detail": "got CRITICAL"
+    },
+    {
+      "check": "Business estimates keep Lane 1 / Lane 2 separate and unblended",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "Clean window (same distribution) reports OK",
+      "pass": true,
+      "detail": "status=OK, alerts=[]"
+    },
+    {
+      "check": "Shifted window reports CRITICAL",
+      "pass": true,
+      "detail": "status=CRITICAL, critical=['drift:days_until_expiry', 'mean_spoil_proba_shift', 'low_confidence_share_r1_pct']"
+    },
+    {
+      "check": "Monitoring is deterministic on re-run",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "Unseen category is flagged (30/2000 rows = 1.5% -> CRITICAL)",
+      "pass": true,
+      "detail": "[Alert(check='data_quality', track='data', severity='CRITICAL', metric='unseen_values:category', observed=1.5, limit=1.0, message='30 rows (1.50%) have a category value never seen in training.', action='Confirm the value is genuine (new product/store) and that the pipeline defaulting rules in M3-T14 cover it; otherwise fix the feed.')]"
+    },
+    {
+      "check": "Thresholds JSON exported with baselines, thresholds and labelling rule",
+      "pass": true,
+      "detail": "C:\\Users\\EL3ATTY\\OneDrive\\Desktop\\Documents\\DEPI PROJECT\\NHA-5-150\\reports\\M4\\m4_t04_thresholds.json"
+    }
+  ]
+}

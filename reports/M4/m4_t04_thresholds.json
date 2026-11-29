@@ -1,0 +1,149 @@
+{
+  "task": "M4-T04",
+  "baselines": {
+    "track_3a": {
+      "brier": 0.15641,
+      "log_loss": 0.48988,
+      "roc_auc": 0.5899,
+      "ece": 0.00579,
+      "benchmark_roc_auc": 0.5967,
+      "train_base_rate": 0.1935,
+      "test_n": 19958
+    },
+    "track_3b_r1": {
+      "s_rmse": 0.12781,
+      "s_mae": 0.1081,
+      "s_r2": 0.7419,
+      "profit_unit_mae": 1.734,
+      "profit_unit_rmse": 6.3733,
+      "cv_s_rmse": 0.12967,
+      "cv_profit_unit_mae": 1.8337,
+      "rule_t1_rmse_limit": 0.14912342598019734,
+      "rule_t1_r2_limit": 0.6593742810367285,
+      "test_n_r1": 6176
+    },
+    "optimizer": {
+      "lane1_profit_per_unit": -1.4421,
+      "lane1_ci95": [
+        -3.2437,
+        0.3666
+      ],
+      "lane1_verdict": "inconclusive",
+      "lane2_profit_per_unit_simulated": 1.7838,
+      "lane2_share_below_cv_mae_pct": 70.09,
+      "r0_share_pct": 69.06,
+      "confidence_low_share_r1_pct": 84.12,
+      "confidence_moderate_share_r1_pct": 15.88
+    },
+    "prediction": {
+      "oof_proba_train_r1_mean": 0.22806121367516782,
+      "oof_proba_train_r1_std": 0.05097454342856132
+    }
+  },
+  "baseline_sources": {
+    "track_3a_test": "reports/M3/m3_t01_results_summary.json -> test.model_metrics",
+    "track_3a_benchmark": "reports/M3/m3_t01_results_summary.json -> test.benchmark_metrics (latent spoilage_risk; structural AUC ceiling ~0.59-0.60)",
+    "track_3a_train_base_rate": "reports/M3/m3_t01_results_summary.json -> references (constant base-rate CV predictor, base rate 0.19350)",
+    "track_3b_test_r1": "reports/M3/m3_t07_results_summary.json -> test_r1_metrics",
+    "track_3b_rule_t1": "reports/M3/m3_t07_results_summary.json -> rule_t1 (pre-registered pass limits, reused here as CRITICAL limits)",
+    "track_3b_cv": "models/track_3b_regressor.json -> cv_scores",
+    "optimizer_lane1_lane2": "reports/M3/m3_t11_results_summary.json -> lane1 / lane2",
+    "confidence_mix_test_r1": "reports/M3/m3_t12_results_summary.json -> test_r1.level_shares_pct",
+    "r0_share_test": "reports/M3/m3_t11_results_summary.json -> integrity.test_r0_share_pct",
+    "oof_proba_train_r1": "reports/M3/m3_t07_results_summary.json -> integrity.distribution_shift.oof_proba.train_r1",
+    "valid_values": "models/track_3_inference_defaults.json (M3-T14 frozen inference defaults)",
+    "registered_models": "reports/M4/m4_t01_registration_manifest.json (M4-T01)"
+  },
+  "thresholds": {
+    "track_3a": {
+      "brier_warn_above": 0.16041,
+      "brier_critical_above": 0.16641,
+      "log_loss_warn_above": 0.49988,
+      "log_loss_critical_above": 0.51488,
+      "roc_auc_warn_below": 0.58,
+      "roc_auc_critical_below": 0.56,
+      "ece_warn_above": 0.01,
+      "ece_critical_above": 0.02,
+      "base_rate_warn_pts": 3.0,
+      "base_rate_critical_pts": 6.0
+    },
+    "track_3b_r1": {
+      "s_rmse_critical_above": 0.14912342598019734,
+      "s_r2_critical_below": 0.6593742810367285,
+      "s_rmse_warn_above": 0.138,
+      "s_r2_warn_below": 0.7,
+      "profit_unit_mae_warn_above": 1.95,
+      "profit_unit_mae_critical_above": 2.2
+    },
+    "drift": {
+      "psi_warn_above": 0.1,
+      "psi_critical_above": 0.25,
+      "ks_warn_d_above": 0.05,
+      "ks_critical_d_above": 0.1,
+      "ks_alpha": 0.01,
+      "tvd_warn_above": 0.1,
+      "tvd_critical_above": 0.2,
+      "proba_mean_warn_pts": 0.02,
+      "proba_mean_critical_pts": 0.04
+    },
+    "coverage": {
+      "r0_share_warn_pts": 5.0,
+      "r0_share_critical_pts": 10.0,
+      "low_confidence_warn_pct": 90.0,
+      "low_confidence_critical_pct": 95.0,
+      "unseen_rows_critical_pct": 1.0
+    },
+    "sample": {
+      "min_rows_overall": 500,
+      "min_rows_r1": 200,
+      "min_rows_labelled": 200
+    }
+  },
+  "drift_features": {
+    "track_3a": [
+      "days_until_expiry",
+      "days_since_receipt",
+      "temp_abuse_events",
+      "base_price",
+      "daily_demand",
+      "temp_deviation",
+      "distribution_hours",
+      "handling_score",
+      "packaging_score",
+      "initial_quantity"
+    ],
+    "track_3b": [
+      "discount_pct",
+      "sales_velocity",
+      "store_md_freq_hist",
+      "base_price",
+      "cost_price",
+      "demand_variability",
+      "spoilage_sensitivity",
+      "sell_through_risk"
+    ],
+    "categorical": [
+      "category",
+      "quality_grade",
+      "region"
+    ]
+  },
+  "business_labelling": {
+    "lane1_observed_backtested": {
+      "label": "observed / backtested (matched batches only)",
+      "verdict": "inconclusive in M3-T11: 95% CI [-$3.24, +$0.37] per unit includes 0",
+      "profit_per_unit": null,
+      "spoilage_reduction": null
+    },
+    "lane2_simulated": {
+      "label": "simulated / model-estimated, not observed",
+      "verdict": "model scoring its own recommendations; expected to look favourable by construction (M3-T11)",
+      "profit_per_unit": null,
+      "spoilage_reduction": null
+    },
+    "combined_total": null,
+    "combined_total_reason": "Lane 1 (observed) and Lane 2 (simulated) must never be blended into a single business figure (M3-T11 / M3-T12 rule).",
+    "global_caveat": "Advisory estimate. The observed-data backtest was inconclusive; see the validation report."
+  },
+  "global_caveat": "Advisory estimate. The observed-data backtest was inconclusive; see the validation report."
+}
