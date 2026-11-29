@@ -73,12 +73,12 @@ GRADE_CHOICES = ["A", "B", "C"]
 
 # Same colour families as app.py so the Simulator looks like the Manager View.
 RISK_STYLE = {
-    "Low": "background-color:#fff3e0;color:#111",
-    "Medium": "background-color:#ffcc80;color:#111",
-    "High": "background-color:#ff8a65;color:#111",
-    "Critical": "background-color:#d84315;color:#fff;font-weight:bold",
+    "Lower": "background-color:#fff3e0;color:#111",
+    "Typical": "background-color:#ffcc80;color:#111",
+    "Elevated": "background-color:#ff8a65;color:#111",
+    "Highest": "background-color:#d84315;color:#fff;font-weight:bold",
 }
-CONF_ICON = {"Moderate": "🟡", "High": "✅", "Medium": "🟡", "Low": "⚠️", "No recommendation": "➖"}
+CONF_ICON = {"Moderate": "🟡", "Low": "⚠️", "No recommendation": "➖"}
 CONF_STYLE = {
     "Moderate": "background-color:#fff59d;color:#111",
     "Low": "background-color:#cfd8dc;color:#111;font-style:italic;font-weight:bold",

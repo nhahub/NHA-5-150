@@ -1,0 +1,17 @@
+{
+  "rule": "Relative risk bands: Lower (<= P50), Typical (P50-P80), Elevated (P80-P95), Highest (> P95) of training-period OOF predicted spoilage probabilities.",
+  "source_file": "data/processed/track_3a_oof_train_v2.csv",
+  "train_end_date": "2024-08-07",
+  "training_row_count": 80042,
+  "edges": {
+    "p50": 0.18836243691351565,
+    "p80": 0.2348551759639146,
+    "p95": 0.2823609737619051
+  },
+  "labels": [
+    "Lower",
+    "Typical",
+    "Elevated",
+    "Highest"
+  ]
+}

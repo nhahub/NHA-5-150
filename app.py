@@ -39,10 +39,10 @@ from src.m4_t03_simulator import render_simulator  # noqa: E402  (M4-T03 Simulat
 #   Confidence     -> green / amber / grey-with-warning (icon + colour)
 # --------------------------------------------------------------------------- #
 RISK_STYLE = {
-    "Low": "background-color:#fff3e0;color:#111",
-    "Medium": "background-color:#ffcc80;color:#111",
-    "High": "background-color:#ff8a65;color:#111",
-    "Critical": "background-color:#d84315;color:#fff;font-weight:bold",
+    "Lower": "background-color:#fff3e0;color:#111",
+    "Typical": "background-color:#ffcc80;color:#111",
+    "Elevated": "background-color:#ff8a65;color:#111",
+    "Highest": "background-color:#d84315;color:#fff;font-weight:bold",
 }
 TIER_STYLE = {
     "Low": "background-color:#e3f2fd;color:#111",
@@ -50,11 +50,11 @@ TIER_STYLE = {
     "High": "background-color:#42a5f5;color:#111",
     "Critical": "background-color:#1565c0;color:#fff;font-weight:bold",
 }
-CONF_ICON = {"High": "✅", "Medium": "🟡", "Low": "⚠️"}
+CONF_ICON = {"Moderate": "🟡", "Low": "⚠️", "No recommendation": "➖"}
 CONF_STYLE = {
-    "High": "background-color:#c8e6c9;color:#111",
-    "Medium": "background-color:#fff59d;color:#111",
+    "Moderate": "background-color:#fff59d;color:#111",
     "Low": "background-color:#cfd8dc;color:#111;font-style:italic;font-weight:bold",
+    "No recommendation": "background-color:#eceff1;color:#111",
 }
 NEUTRAL_STYLE = "background-color:#eceff1;color:#111"
 
@@ -109,7 +109,7 @@ def build_display_table(df: pd.DataFrame) -> pd.DataFrame:
             "Stock (units)": df["stock_units"],
             "Spoil chance (%)": df["spoil_chance_pct"],
             "Risk band": df["risk_band"],
-            "Recommended tier": df["recommended_tier"],
+            "Recommended discount level": df["recommended_tier"],
             "Recommended discount (%)": df["recommended_discount_pct"],
             "Confidence": df["confidence_level"].map(
                 lambda c: f"{CONF_ICON.get(c, '•')} {c}"
@@ -133,7 +133,7 @@ def style_table(df: pd.DataFrame):
     apply_cell = getattr(styler, "map", None) or styler.applymap  # pandas >= 2.1 / older
     styler = apply_cell(_lookup(RISK_STYLE), subset=["Risk band"])
     apply_cell = getattr(styler, "map", None) or styler.applymap
-    styler = apply_cell(_lookup(TIER_STYLE), subset=["Recommended tier"])
+    styler = apply_cell(_lookup(TIER_STYLE), subset=["Recommended discount level"])
     apply_cell = getattr(styler, "map", None) or styler.applymap
     styler = apply_cell(_lookup(CONF_STYLE), subset=["Confidence"])
     return styler
@@ -164,9 +164,11 @@ def render_manager_view() -> None:
     # ---- KPI strip ---------------------------------------------------------
     k1, k2, k3, k4 = st.columns(4)
     k1.metric("Batches today", summary["batches_today"])
-    k2.metric("High / Critical spoilage risk", summary["high_or_critical_risk_count"])
-    k3.metric("Value at risk (simulated)", f"{summary['estimated_value_at_risk_sim']:,.2f}")
+    k2.metric("Highest-band batches", summary.get("highest_risk_band_count", summary["high_or_critical_risk_count"]))
+    k3.metric("Value at risk (simulated, cost units)", f"{summary['estimated_value_at_risk_sim']:,.2f}")
     k4.metric("Batches with discount evidence (R1)", summary["r1_batches_count"])
+    st.caption("Expected cost of inventory that may spoil (sum of spoilage probability x quantity x unit cost), simulated (cost units).")
+    st.caption("Risk bands are relative to typical batches. Predicted probabilities range from about 12% to 42%, so even the highest band is a modest absolute risk.")
     st.caption(summary["wording_note"])
 
     # ---- Sidebar filters ---------------------------------------------------
@@ -174,10 +176,10 @@ def render_manager_view() -> None:
     sel_cat = st.sidebar.multiselect("Category", sorted(table["category"].dropna().astype(str).unique()))
     sel_store = st.sidebar.multiselect("Store", sorted(table["store_id"].dropna().astype(str).unique()))
     sel_risk = st.sidebar.multiselect(
-        "Spoilage risk band", ["Critical", "High", "Medium", "Low"]
+        "Spoilage risk band", ["Highest", "Elevated", "Typical", "Lower"]
     )
     sel_tier = st.sidebar.multiselect(
-        "Recommended tier", sorted(table["recommended_tier"].dropna().astype(str).unique())
+        "Recommended discount level", sorted(table["recommended_tier"].dropna().astype(str).unique())
     )
     sel_conf = st.sidebar.multiselect(
         "Confidence", sorted(table["confidence_level"].dropna().astype(str).unique())
@@ -201,11 +203,14 @@ def render_manager_view() -> None:
     # ---- Legend ------------------------------------------------------------
     with st.expander("How to read this table", expanded=False):
         st.markdown(
-            "- **Risk band** (orange/red): how likely the batch is to spoil.\n"
-            "- **Recommended tier** (blue): the discount tier suggested by the optimizer. "
+            "- **Risk band** (orange/red): relative spoilage risk compared to training batches "
+            "(Lower <= P50, Typical P50-P80, Elevated P80-P95, Highest > P95). Predicted probabilities "
+            "range from ~12% to ~42%, so even Highest is a modest absolute risk.\n"
+            "- **Recommended discount level** (blue): describes the **size of the suggested markdown** "
+            "(Low ~10-15%, Medium ~20-25%, High ~30-35%, Critical >35%), **not urgency or risk**. "
             "Batches with no discount evidence (region R0) have no discount % shown.\n"
-            "- **Confidence** (✅ high / 🟡 medium / ⚠️ low, grey): how much to trust the "
-            "recommendation. Low-confidence rows are shown in grey italics; see the reasons column.\n"
+            "- **Confidence** (🟡 moderate / ⚠️ low, grey / ➖ no recommendation): how much to trust the "
+            "recommendation (there is deliberately no 'High' level). Low-confidence rows are shown in grey italics; see the reasons column.\n"
             "- All profit and value figures are **simulated estimates**."
         )
 
@@ -239,10 +244,10 @@ def render_manager_view() -> None:
 
     # ---- Summary charts ----------------------------------------------------
     c1, c2, c3 = st.columns(3)
-    order_levels = ["Critical", "High", "Medium", "Low"]
+    order_levels = ["Highest", "Elevated", "Typical", "Lower"]
     c1.markdown("**Batches by spoilage risk band**")
     c1.bar_chart(view["risk_band"].value_counts().reindex(order_levels).fillna(0))
-    c2.markdown("**Batches by recommended tier**")
+    c2.markdown("**Batches by recommended discount level**")
     c2.bar_chart(view["recommended_tier"].astype(str).value_counts())
     c3.markdown("**Batches by confidence**")
     c3.bar_chart(view["confidence_level"].astype(str).value_counts())
@@ -257,7 +262,7 @@ def render_manager_view() -> None:
     d2.metric("Days left / stock", f"{int(row['days_left'])} d / {int(row['stock_units'])}")
     disc = row["recommended_discount_pct"]
     d3.metric(
-        "Recommended tier",
+        "Recommended discount level",
         str(row["recommended_tier"]),
         "no discount evidence" if pd.isna(disc) else f"{int(disc)}% discount",
         delta_color="off",

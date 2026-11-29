@@ -106,7 +106,7 @@
     {
       "check": "Thresholds JSON exported with baselines, thresholds and labelling rule",
       "pass": true,
-      "detail": "C:\\Users\\EL3ATTY\\OneDrive\\Desktop\\Documents\\DEPI PROJECT\\NHA-5-150\\reports\\M4\\m4_t04_thresholds.json"
+      "detail": "reports/M4/m4_t04_thresholds.json"
     }
   ]
 }

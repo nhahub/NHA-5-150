@@ -39,6 +39,7 @@ TRACK_3A_MODEL_PATH = MODELS_DIR / "track_3a_classifier.joblib"
 TRACK_3B_MODEL_PATH = MODELS_DIR / "track_3b_regressor.joblib"
 TIER_EDGES_PATH = MODELS_DIR / "track_3c_tier_edges.json"
 INFERENCE_DEFAULTS_PATH = MODELS_DIR / "track_3_inference_defaults.json"
+RISK_BAND_EDGES_PATH = MODELS_DIR / "track_3_risk_band_edges.json"
 
 # Notebooks and scripts
 NOTEBOOKS_DIR = PROJECT_ROOT / "notebooks"

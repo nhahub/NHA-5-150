@@ -2,7 +2,7 @@
   "task": "M4-T01",
   "author": "Maryam",
   "mode": "live",
-  "tracking_uri": "file:///home/hatch/workspace/projects/smart-shelf/until%20milestone3/NHA-5-150-main/models/mlruns",
+  "tracking_uri": "models/mlruns",
   "models": {
     "3A": {
       "track": "3A",
@@ -30,15 +30,15 @@
       "joblib_exists": true,
       "artifacts": [
         {
-          "path": "/home/hatch/workspace/projects/smart-shelf/until milestone3/NHA-5-150-main/models/track_3a_classifier.json",
+          "path": "models/track_3a_classifier.json",
           "exists": true
         },
         {
-          "path": "/home/hatch/workspace/projects/smart-shelf/until milestone3/NHA-5-150-main/reports/figures/m3/m3_t01_cv_reliability_curve.png",
+          "path": "reports/figures/m3/m3_t01_cv_reliability_curve.png",
           "exists": true
         },
         {
-          "path": "/home/hatch/workspace/projects/smart-shelf/until milestone3/NHA-5-150-main/reports/figures/m3/m3_t01_test_shap_summary.png",
+          "path": "reports/figures/m3/m3_t01_test_shap_summary.png",
           "exists": true
         }
       ],
@@ -95,23 +95,23 @@
       "joblib_exists": true,
       "artifacts": [
         {
-          "path": "/home/hatch/workspace/projects/smart-shelf/until milestone3/NHA-5-150-main/models/track_3b_regressor.json",
+          "path": "models/track_3b_regressor.json",
           "exists": true
         },
         {
-          "path": "/home/hatch/workspace/projects/smart-shelf/until milestone3/NHA-5-150-main/models/track_3b_region_support_ref.json",
+          "path": "models/track_3b_region_support_ref.json",
           "exists": true
         },
         {
-          "path": "/home/hatch/workspace/projects/smart-shelf/until milestone3/NHA-5-150-main/models/track_3c_tier_edges.json",
+          "path": "models/track_3c_tier_edges.json",
           "exists": true
         },
         {
-          "path": "/home/hatch/workspace/projects/smart-shelf/until milestone3/NHA-5-150-main/reports/figures/m3/m3_t06_cv_calibration.png",
+          "path": "reports/figures/m3/m3_t06_cv_calibration.png",
           "exists": true
         },
         {
-          "path": "/home/hatch/workspace/projects/smart-shelf/until milestone3/NHA-5-150-main/reports/figures/m3/m3_t07_test_calibration.png",
+          "path": "reports/figures/m3/m3_t07_test_calibration.png",
           "exists": true
         }
       ],
