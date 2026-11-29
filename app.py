@@ -50,11 +50,11 @@ TIER_STYLE = {
     "High": "background-color:#42a5f5;color:#111",
     "Critical": "background-color:#1565c0;color:#fff;font-weight:bold",
 }
-CONF_ICON = {"High": "✅", "Medium": "🟡", "Low": "⚠️"}
+CONF_ICON = {"Moderate": "🟡", "Low": "⚠️", "No recommendation": "➖"}
 CONF_STYLE = {
-    "High": "background-color:#c8e6c9;color:#111",
-    "Medium": "background-color:#fff59d;color:#111",
+    "Moderate": "background-color:#fff59d;color:#111",
     "Low": "background-color:#cfd8dc;color:#111;font-style:italic;font-weight:bold",
+    "No recommendation": "background-color:#eceff1;color:#111",
 }
 NEUTRAL_STYLE = "background-color:#eceff1;color:#111"
 
@@ -204,8 +204,8 @@ def render_manager_view() -> None:
             "- **Risk band** (orange/red): how likely the batch is to spoil.\n"
             "- **Recommended tier** (blue): the discount tier suggested by the optimizer. "
             "Batches with no discount evidence (region R0) have no discount % shown.\n"
-            "- **Confidence** (✅ high / 🟡 medium / ⚠️ low, grey): how much to trust the "
-            "recommendation. Low-confidence rows are shown in grey italics; see the reasons column.\n"
+            "- **Confidence** (🟡 moderate / ⚠️ low, grey / ➖ no recommendation): how much to trust the "
+            "recommendation (there is deliberately no 'High' level). Low-confidence rows are shown in grey italics; see the reasons column.\n"
             "- All profit and value figures are **simulated estimates**."
         )
 
