@@ -1,12 +1,12 @@
 {
   "task": "M4-T01",
-  "author": "Maryam",
+  "author": "Mohamed_Boshra",
   "mode": "live",
   "tracking_uri": "models/mlruns",
   "models": {
     "3A": {
       "track": "3A",
-      "registered_name": "smart-shelf-3a-spoilage-classifier",
+      "registered_name": "smart-shelf-track3a-spoilage-classifier",
       "original_run_id": "1c6393d91cbd4396b3baee6c91045aa2",
       "checks": {
         "n_features": 90,
@@ -59,19 +59,38 @@
       },
       "source": "reports/M3/m3_t01_results_summary.json; M3_T01_Track3A_Report.md; M3_T13_metric_audit.md (92 checks, 0 mismatches)",
       "live": {
-        "registered_name": "smart-shelf-3a-spoilage-classifier",
+        "registered_name": "smart-shelf-track3a-spoilage-classifier",
         "mode": "live",
-        "original_run_found": false,
-        "relogged_run_id": "e63c243c8540436dbd51773e6f84a856",
-        "run_id_used": "e63c243c8540436dbd51773e6f84a856",
-        "registered_model_existed": false,
-        "model_version": "pending_binary_upload",
-        "note": "joblib present on disk but not yet logged as an MLflow model artifact in the source run; upload it with mlflow.log_artifact / mlflow.<flavor>.log_model and re-run with --register to create version 1."
+        "original_run_found": true,
+        "run_id_used": "1c6393d91cbd4396b3baee6c91045aa2",
+        "registered_model_existed": true,
+        "version_created": false,
+        "model_version": "1",
+        "alias": "champion",
+        "joblib_sha256": "0a8c2d7dc92a4e5ddbc449d4f80883ba9f96af88087d078124e9e3c8869a08e4",
+        "feature_list_sha256": "f4f28718baca37adeba0c8687e71390830f2c0390f7187ec12d0b17831f5a115",
+        "tags": {
+          "author": "Mohamed_Boshra",
+          "milestone": "M3",
+          "track": "3A",
+          "final": "true",
+          "joblib_sha256": "0a8c2d7dc92a4e5ddbc449d4f80883ba9f96af88087d078124e9e3c8869a08e4",
+          "feature_list_sha256": "f4f28718baca37adeba0c8687e71390830f2c0390f7187ec12d0b17831f5a115",
+          "train_period": "2023-01-01 to 2024-08-07",
+          "metric_test_brier_score": "0.156407",
+          "metric_test_log_loss": "0.489876",
+          "metric_test_roc_auc": "0.589919",
+          "metric_test_ece": "0.00578965",
+          "metric_cv_brier": "0.15374",
+          "metric_cv_log_loss": "0.483744",
+          "metric_cv_roc_auc": "0.58846",
+          "metric_benchmark_test_roc_auc": "0.596737"
+        }
       }
     },
     "3B": {
       "track": "3B",
-      "registered_name": "smart-shelf-3b-revenue-response",
+      "registered_name": "smart-shelf-track3b-revenue-response",
       "original_run_id": "ce191bffab874806ad34bfe1485cd6c5",
       "checks": {
         "n_features": 44,
@@ -139,14 +158,36 @@
       },
       "source": "reports/M3/m3_t06_results_summary.json (CV, run ce191bff); reports/M3/m3_t07_results_summary.json (test R1, run d3ed3411); M3_T13_metric_audit.md",
       "live": {
-        "registered_name": "smart-shelf-3b-revenue-response",
+        "registered_name": "smart-shelf-track3b-revenue-response",
         "mode": "live",
-        "original_run_found": false,
-        "relogged_run_id": "6af5f233fb284ba5bac54caa484aa495",
-        "run_id_used": "6af5f233fb284ba5bac54caa484aa495",
-        "registered_model_existed": false,
-        "model_version": "pending_binary_upload",
-        "note": "joblib present on disk but not yet logged as an MLflow model artifact in the source run; upload it with mlflow.log_artifact / mlflow.<flavor>.log_model and re-run with --register to create version 1."
+        "original_run_found": true,
+        "run_id_used": "ce191bffab874806ad34bfe1485cd6c5",
+        "registered_model_existed": true,
+        "version_created": false,
+        "model_version": "1",
+        "alias": "champion",
+        "joblib_sha256": "d0d00a620c544b5665763af8871d0f71c605ebd80c74e9010972d6391c5cfa1f",
+        "feature_list_sha256": "fa6678700ea3bd016bea6f89f0a9e5eedfe769a953143458e2486a5d2b46316e",
+        "tags": {
+          "author": "Mohamed_Boshra",
+          "milestone": "M3",
+          "track": "3B",
+          "final": "true",
+          "joblib_sha256": "d0d00a620c544b5665763af8871d0f71c605ebd80c74e9010972d6391c5cfa1f",
+          "feature_list_sha256": "fa6678700ea3bd016bea6f89f0a9e5eedfe769a953143458e2486a5d2b46316e",
+          "train_period": "2023-01-01 to 2024-08-07 (R1 only)",
+          "metric_cv_s_rmse": "0.129673",
+          "metric_cv_s_mae": "0.109373",
+          "metric_cv_s_r2": "0.709374",
+          "metric_cv_profit_unit_mae": "1.83366",
+          "metric_test_s_rmse": "0.127812",
+          "metric_test_s_mae": "0.108097",
+          "metric_test_s_r2": "0.741931",
+          "metric_test_profit_unit_mae": "1.73401",
+          "metric_test_profit_unit_rmse": "6.3733",
+          "oof_version": "v2",
+          "region_domain": "R1_only"
+        }
       }
     }
   },
