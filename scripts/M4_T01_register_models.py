@@ -134,7 +134,7 @@ MANIFEST_PATH = REPORTS_M4_DIR / "m4_t01_registration_manifest.json"
 FINAL_MODELS = {
     "3A": {
         "track": "3A",
-        "registered_name": "smart-shelf-3a-spoilage-classifier",
+        "registered_name": "smart-shelf-track3a-spoilage-classifier",
         "experiment": MLFLOW_EXPERIMENT_3A,
         "model_class": "LogisticRegression",
         "model_type": "logreg_uncalibrated",
@@ -169,7 +169,7 @@ FINAL_MODELS = {
     },
     "3B": {
         "track": "3B",
-        "registered_name": "smart-shelf-3b-revenue-response",
+        "registered_name": "smart-shelf-track3b-revenue-response",
         "experiment": MLFLOW_EXPERIMENT_3B,
         "model_class": "LGBMRegressor",
         "model_type": "lgbm_ce_monotone",
@@ -338,15 +338,62 @@ def live_register(spec: dict, author: str, force_relog: bool) -> dict:
         )
         out["registered_model_existed"] = False
     if spec["model_joblib"].exists():
-        # The .joblib is a plain joblib file, not an MLflow pyfunc model, so
-        # register it as a version via the run artifact path if it was
-        # logged as an artifact; otherwise record that a manual upload
-        # of the binary is still needed. Never fake a model URI.
-        out["model_version"] = "pending_binary_upload"
-        out["note"] = ("joblib present on disk but not yet logged as an MLflow "
-                       "model artifact in the source run; upload it with "
-                       "mlflow.log_artifact / mlflow.<flavor>.log_model and "
-                       "re-run with --register to create version 1.")
+        import hashlib
+        joblib_sha = hashlib.sha256(spec["model_joblib"].read_bytes()).hexdigest()
+        meta_obj = json.loads(spec["feature_json"].read_text(encoding="utf-8"))
+        feat_sha = hashlib.sha256(
+            json.dumps(meta_obj.get("feature_list", []), separators=(",", ":")).encode("utf-8")
+        ).hexdigest()
+
+        limits_desc = (
+            f"Smart Shelf Track {spec['track']} final model from Milestone 3. "
+            f"Source run {spec['original_run_id']}. "
+            + (
+                "Limits: synthetic data; structural ROC-AUC ceiling ~0.59-0.60; headline quality is probability calibration."
+                if spec["track"] == "3A"
+                else "Limits: synthetic data; trained strictly on R1 discounted domain (R0 ~69% has no discount evidence); Lane 1 observed backtest was inconclusive."
+            )
+        )
+        reg_tags = {
+            "author": author,
+            "milestone": "M3",
+            "track": spec["track"],
+            "final": "true",
+            "joblib_sha256": joblib_sha,
+            "feature_list_sha256": feat_sha,
+            "train_period": str(spec["train_period"]),
+            **{f"metric_{k}": f"{v:.6g}" for k, v in spec["metrics"].items()},
+        }
+        if spec["track"] == "3B":
+            reg_tags["oof_version"] = "v2"
+            reg_tags["region_domain"] = "R1_only"
+
+        for tk, tv in reg_tags.items():
+            client.set_registered_model_tag(spec["registered_name"], tk, str(tv))
+        client.update_registered_model(spec["registered_name"], description=limits_desc)
+
+        existing_versions = client.search_model_versions(f"name='{spec['registered_name']}'")
+        if existing_versions:
+            ver_num = str(sorted(existing_versions, key=lambda mv: int(mv.version))[0].version)
+            out["version_created"] = False
+        else:
+            run_id = out["run_id_used"]
+            mv = client.create_model_version(
+                name=spec["registered_name"],
+                source=f"runs:/{run_id}/{spec['model_joblib'].name}",
+                run_id=run_id,
+                tags=reg_tags,
+                description=limits_desc,
+            )
+            ver_num = str(mv.version)
+            out["version_created"] = True
+
+        client.set_registered_model_alias(spec["registered_name"], "champion", ver_num)
+        out["model_version"] = ver_num
+        out["alias"] = "champion"
+        out["joblib_sha256"] = joblib_sha
+        out["feature_list_sha256"] = feat_sha
+        out["tags"] = reg_tags
     else:
         out["model_version"] = "pending_binary"
         out["note"] = ("NO .joblib in this checkout (gitignored by design). "

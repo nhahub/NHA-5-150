@@ -2,11 +2,11 @@
 
 [![Milestone 1 Status](https://img.shields.io/badge/Milestone%201-Completed%20(36%2F36%20Checks%20Passed)-brightgreen)](#2-milestone-deliverables--task-map)
 [![Milestone 2 Status](https://img.shields.io/badge/Milestone%202-Completed%20(T01--T13%20Verified%20%26%20Merged)-brightgreen)](#2-milestone-deliverables--task-map)
-[![Milestone 3 Status](https://img.shields.io/badge/Milestone%203-Completed%20(T01--T14%20Verified)-brightgreen)](#2-milestone-deliverables--task-map)
+[![Milestone 4 Status](https://img.shields.io/badge/Milestone%204-Completed%20(T01--T05%20Verified)-brightgreen)](#2-milestone-deliverables--task-map)
 [![Python Version](https://img.shields.io/badge/Python-3.11-blue)](requirements.txt)
 [![Code Architecture](https://img.shields.io/badge/Architecture-End--to--End%20Pipeline%20%26%20Decision%20Engine-orange)](#4-repository-structure)
 
-An end-to-end machine learning decision support system and interactive Streamlit application designed to reduce perishable food waste in retail grocery operations and maximize recovered revenue through calibrated spoilage risk estimation and dynamic markdown optimization.
+An end-to-end machine learning decision support system and interactive Streamlit application designed to support decisions about perishable food waste and markdown depth through calibrated spoilage risk estimation and dynamic markdown optimization.
 
 ---
 
@@ -131,12 +131,21 @@ Smart Shelf links two predictive machine learning models into a dynamic discount
 
 *Milestone 3 Key Deliverables:* [Model Evaluation Report](reports/M3/M3_T13_Model_Evaluation_Report.md), [Optimizer Validation Report](reports/M3/M3_T13_Optimizer_Validation_Report.md), [Model & Code Manifest](reports/M3/M3_T13_Model_and_Code_Manifest.md), [Handoff Checklist](reports/M3/M3_T13_Handoff_Checklist.md).
 
-### Milestone 4: MLOps, Deployment, and Monitoring (Planned)
+### Milestone 4: MLOps, Deployment, and Monitoring
 
-- **MLOps Implementation:** Experiment tracking, run parameters, metrics, and artifact management using MLflow.
-- **Model Deployment:** Interactive Streamlit dashboard featuring a **Manager View** (inventory items flagged by spoilage risk and recommended discount tiers with confidence flags) and a **Simulator Mode** (interactive what-if pricing scenario testing).
-- **Model Monitoring & Retraining Strategy:** Tracking prediction drift, estimated spoilage reduction, and estimated revenue recovery (clearly labeled as backtested/simulated estimates), with defined alerting thresholds and periodic retraining plans.
-- *Milestone 4 Key Deliverables:* Deployed Model (Streamlit dashboard), MLOps Report, Monitoring Setup.
+| Task ID | Component / Deliverable | Status | Description & Key Outcomes |
+| :--- | :--- | :---: | :--- |
+| **M4-T01** | [`scripts/M4_T01_register_models.py`](scripts/M4_T01_register_models.py)<br>[`reports/M4/m4_t05_registry_manifest.json`](reports/M4/m4_t05_registry_manifest.json) | **Done** | **Model Registry & MLflow Finalization:** Registered frozen Track 3A and 3B models as Version 1 (`@champion` alias) in local `models/mlruns/` with SHA-256, feature-list hashes, and M3 metrics. |
+| **M4-T02** | [`app.py`](app.py) | **Done** | **Dashboard Manager View:** Interactive Streamlit Manager View using `manager_view_table()` and `inventory_snapshot.csv` (`2024-12-31`, `145` batches), relative risk bands (`Lower`/`Typical`/`Elevated`/`Highest`), `"Recommended discount level"`, and `Moderate`/`Low`/`No recommendation` confidence flags. |
+| **M4-T03** | [`src/m4_t03_simulator.py`](src/m4_t03_simulator.py)<br>[`reports/M4/M4_T03_Simulator_Mode_Report.md`](reports/M4/M4_T03_Simulator_Mode_Report.md) | **Done** | **Dashboard Simulator Mode:** Hypothetical batch tab calling `simulate()` with training-only defaults (`track_3_inference_defaults.json`), 14-depth what-if curve, and defaulted-input confidence reasons. |
+| **M4-T04** | [`src/m4_t04_monitoring.py`](src/m4_t04_monitoring.py)<br>[`reports/M4/M4_T04_Monitoring_and_Alerting_Report.md`](reports/M4/M4_T04_Monitoring_and_Alerting_Report.md) | **Done** | **Model Monitoring & Alerting:** Pre-registered PSI/KS/TVD drift, coverage, and delayed performance alerts with strict Lane 1 vs. Lane 2 business-estimate labelling. |
+| **M4-T05** | [`reports/M4/M4_T05_MLOps_Report.md`](reports/M4/M4_T05_MLOps_Report.md)<br>[`reports/M4/M4_T05_Deployment_Guide.md`](reports/M4/M4_T05_Deployment_Guide.md)<br>[`reports/M4/M4_T05_Monitoring_Setup.md`](reports/M4/M4_T05_Monitoring_Setup.md)<br>[`reports/M4/M4_T05_Retraining_Strategy.md`](reports/M4/M4_T05_Retraining_Strategy.md) | **Done** | **MLOps Report, Deployment Readiness & Retraining Strategy:** Completed `@champion` registry, `deploy_bundle/` builder, clean-clone verification, monitoring dry-run, retraining gates, claims check, and metric audit. |
+
+*Running the Dashboard Locally:*
+```bash
+python -m streamlit run app.py
+```
+*Registry Recreation (Local `models/mlruns/`):* Obtain/regenerate `models/*.joblib` and `models/mlruns/`, then run `python scripts/M4_T01_register_models.py --register`. See [`reports/M4/M4_T05_Deployment_Guide.md`](reports/M4/M4_T05_Deployment_Guide.md) for the `14`-file runtime bundle (`69.54 MB`, `scripts/M4_T05_build_deploy_bundle.py`; `model_ready_m2_dataset.csv` removed via precomputed refs, `cleaned_dataset.csv` and `model_ready_3b_dataset.csv` still required) and optional Streamlit Cloud deployment steps.
 
 ### Milestone 5: Final Documentation and Presentation (Planned)
 

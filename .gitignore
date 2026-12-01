@@ -37,3 +37,6 @@ __pycache__/
 .vscode/
 *.vscode.json
 pyrightconfig.json
+
+# Deployment bundle (M4-T05)
+deploy_bundle/

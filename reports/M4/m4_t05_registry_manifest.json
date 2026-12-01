@@ -1,0 +1,80 @@
+{
+  "task": "M4-T05",
+  "registry_store": "models/mlruns (local, gitignored)",
+  "recreation_steps": [
+    "1. Obtain or regenerate models/*.joblib and models/mlruns/ (see README)",
+    "2. python scripts/M4_T01_register_models.py --register"
+  ],
+  "registered_models": {
+    "smart-shelf-track3a-spoilage-classifier": {
+      "version": "1",
+      "alias": "champion",
+      "run_id": "1c6393d91cbd4396b3baee6c91045aa2",
+      "source": "runs:/1c6393d91cbd4396b3baee6c91045aa2/track_3a_classifier.joblib",
+      "description": "Smart Shelf Track 3A final model from Milestone 3. Source run 1c6393d91cbd4396b3baee6c91045aa2. Limits: synthetic data; structural ROC-AUC ceiling ~0.59-0.60; headline quality is probability calibration.",
+      "tags": {
+        "author": "Mohamed_Boshra",
+        "feature_list_sha256": "f4f28718baca37adeba0c8687e71390830f2c0390f7187ec12d0b17831f5a115",
+        "final": "true",
+        "joblib_sha256": "0a8c2d7dc92a4e5ddbc449d4f80883ba9f96af88087d078124e9e3c8869a08e4",
+        "metric_benchmark_test_roc_auc": "0.596737",
+        "metric_cv_brier": "0.15374",
+        "metric_cv_log_loss": "0.483744",
+        "metric_cv_roc_auc": "0.58846",
+        "metric_test_brier_score": "0.156407",
+        "metric_test_ece": "0.00578965",
+        "metric_test_log_loss": "0.489876",
+        "metric_test_roc_auc": "0.589919",
+        "milestone": "M3",
+        "track": "3A",
+        "train_period": "2023-01-01 to 2024-08-07"
+      }
+    },
+    "smart-shelf-track3b-revenue-response": {
+      "version": "1",
+      "alias": "champion",
+      "run_id": "ce191bffab874806ad34bfe1485cd6c5",
+      "source": "runs:/ce191bffab874806ad34bfe1485cd6c5/track_3b_regressor.joblib",
+      "description": "Smart Shelf Track 3B final model from Milestone 3. Source run ce191bffab874806ad34bfe1485cd6c5. Limits: synthetic data; trained strictly on R1 discounted domain (R0 ~69% has no discount evidence); Lane 1 observed backtest was inconclusive.",
+      "tags": {
+        "author": "Mohamed_Boshra",
+        "feature_list_sha256": "fa6678700ea3bd016bea6f89f0a9e5eedfe769a953143458e2486a5d2b46316e",
+        "final": "true",
+        "joblib_sha256": "d0d00a620c544b5665763af8871d0f71c605ebd80c74e9010972d6391c5cfa1f",
+        "metric_cv_profit_unit_mae": "1.83366",
+        "metric_cv_s_mae": "0.109373",
+        "metric_cv_s_r2": "0.709374",
+        "metric_cv_s_rmse": "0.129673",
+        "metric_test_profit_unit_mae": "1.73401",
+        "metric_test_profit_unit_rmse": "6.3733",
+        "metric_test_s_mae": "0.108097",
+        "metric_test_s_r2": "0.741931",
+        "metric_test_s_rmse": "0.127812",
+        "milestone": "M3",
+        "oof_version": "v2",
+        "region_domain": "R1_only",
+        "track": "3B",
+        "train_period": "2023-01-01 to 2024-08-07 (R1 only)"
+      }
+    }
+  },
+  "reproducibility_check": {
+    "3A": {
+      "test_rows": 19958,
+      "brier": 0.15640742607682803,
+      "log_loss": 0.48987567457756626,
+      "roc_auc": 0.5899190509656349,
+      "max_abs_diff_vs_track_3a_proba_test": 1.1102230246251565e-16,
+      "diff_vs_stored_brier_0.15640743": 3.923171953967852e-09
+    },
+    "3B": {
+      "test_r1_rows": 6176,
+      "s_rmse": 0.12781215858528563,
+      "s_mae": 0.10809673284346759,
+      "s_r2": 0.741930501106602,
+      "profit_unit_mae": 1.7340064293470097,
+      "profit_unit_rmse": 6.373298186827674,
+      "max_abs_diff_vs_m3_t07_json": 0.0
+    }
+  }
+}
