@@ -1,0 +1,164 @@
+{
+  "task": "M5-T03",
+  "record_id": 61556,
+  "checks_passed": 31,
+  "checks_total": 31,
+  "all_passed": true,
+  "checks": [
+    {
+      "check": "batch exists in cleaned_dataset.csv",
+      "pass": true,
+      "detail": "rows=1"
+    },
+    {
+      "check": "batch is in the test split",
+      "pass": true,
+      "detail": "test"
+    },
+    {
+      "check": "batch has a Track 3A test probability",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "test proba matches frozen M3-T03 proba",
+      "pass": true,
+      "detail": "0.423530 vs 0.423530"
+    },
+    {
+      "check": "logit(proba) matches M3-T03 model logit",
+      "pass": true,
+      "detail": "-0.308298 vs -0.308298"
+    },
+    {
+      "check": "proba is above the 0.20 operating threshold",
+      "pass": true,
+      "detail": "proba=0.4235"
+    },
+    {
+      "check": "at 0.20 the classifier predicts spoiled but the batch did not spoil",
+      "pass": true,
+      "detail": "false positive at 0.20 -- stated, not hidden"
+    },
+    {
+      "check": "SHAP contributions sum to the logit difference",
+      "pass": true,
+      "detail": "sum=1.149638347930 diff=1.149638347930"
+    },
+    {
+      "check": "logit difference equals model logit minus base logit",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "SHAP probability points sum to proba minus base rate",
+      "pass": true,
+      "detail": "sum=23.00 pts, expected=23.00 pts"
+    },
+    {
+      "check": "top SHAP driver is packaging quality (+6.48 pts)",
+      "pass": true,
+      "detail": "packaging_score 6.48 pts"
+    },
+    {
+      "check": "M3-T03 history flag is sufficient (22 rows)",
+      "pass": true,
+      "detail": "history_rows=22"
+    },
+    {
+      "check": "batch has a Track 3C optimizer recommendation",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "optimizer region is R1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "optimizer status is recommended",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "recommended depth 0.35 is on the R1 grid",
+      "pass": true,
+      "detail": "depth=0.35"
+    },
+    {
+      "check": "tier from frozen edges matches the optimizer tier",
+      "pass": true,
+      "detail": "edges 0.15/0.25/0.35 -> High"
+    },
+    {
+      "check": "flat-curve flag matches margin vs frozen CV MAE",
+      "pass": true,
+      "detail": "margin=0.6811 < thr=1.8337 -> flat=True"
+    },
+    {
+      "check": "confidence is Low with support_edge reason",
+      "pass": true,
+      "detail": "[\"support_edge\"]"
+    },
+    {
+      "check": "global caveat is present on the recommendation",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "predicted batch profit equals per-unit profit x quantity",
+      "pass": true,
+      "detail": "389.15 vs 1.5201 x 256"
+    },
+    {
+      "check": "accounting identity holds: sold + wasted = initial quantity",
+      "pass": true,
+      "detail": "256 + 0 = 256"
+    },
+    {
+      "check": "selling price equals base price x (1 - actual discount)",
+      "pass": true,
+      "detail": "5.79 vs 5.7852"
+    },
+    {
+      "check": "revenue equals selling price x units sold",
+      "pass": true,
+      "detail": "revenue=1482.24"
+    },
+    {
+      "check": "profit equals revenue minus cost x initial quantity",
+      "pass": true,
+      "detail": "profit=-494.08"
+    },
+    {
+      "check": "recommendation was NOT followed (|0.64 - 0.35| = 0.29 > 0.025)",
+      "pass": true,
+      "detail": "actual discount=0.64, recommended=0.35"
+    },
+    {
+      "check": "actual discount 64% is deeper than recommended 35%",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "selling price is below cost price, so the batch lost money",
+      "pass": true,
+      "detail": "price=5.79 < cost=7.72, profit=-494.08"
+    },
+    {
+      "check": "Lane 1 (observed) verdict is inconclusive in M3-T11",
+      "pass": true,
+      "detail": "profit/unit=-1.4421"
+    },
+    {
+      "check": "Lane 2 (simulated) mean gain/unit is +1.7838 in M3-T11",
+      "pass": true,
+      "detail": "1.7838 over 5289 batches"
+    },
+    {
+      "check": "Lane 2: 70.1% of gains are below the CV MAE (flat-curve context)",
+      "pass": true,
+      "detail": "70.09%"
+    }
+  ]
+}
