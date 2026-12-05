@@ -1,0 +1,144 @@
+{
+  "task": "M5-T03",
+  "record_id": 61556,
+  "batch": {
+    "product_id": "SEA_CRA_388",
+    "product_name": "Crab",
+    "category": "Seafood",
+    "store_id": "STORE_036",
+    "region": "Northeast",
+    "supplier_id": "SUPPLIER_11",
+    "transaction_date": "2024-12-28",
+    "expiration_date": "2024-12-30",
+    "receipt_date": "2024-12-28",
+    "shelf_life_days": 2,
+    "split": "test"
+  },
+  "features": {
+    "days_until_expiry": 0,
+    "days_since_receipt": 0,
+    "temp_deviation": 5.6,
+    "storage_temp": 5.6,
+    "temp_abuse_events": 2,
+    "distribution_hours": 66.1,
+    "handling_score": 4,
+    "packaging_score": 5,
+    "base_price": 16.07,
+    "cost_price": 7.72,
+    "initial_quantity": 256,
+    "daily_demand": 240.0,
+    "demand_variability": 0.28,
+    "quality_grade": "C",
+    "quality_grade_ord": 1,
+    "spoilage_sensitivity": 0.95,
+    "is_weekend": 1,
+    "is_promoted": 0,
+    "supplier_score": 6,
+    "expiry_remaining_ratio": 0.0
+  },
+  "prediction": {
+    "predicted_proba": 0.4235301202945579,
+    "base_rate": 0.19356670376988375,
+    "model_logit": -0.30829845765505803,
+    "base_logit": -1.4579368055851214,
+    "threshold_020_predicted_spoiled": true,
+    "was_spoiled": 0
+  },
+  "shap": {
+    "sum_logit_contrib": 1.1496383479300634,
+    "logit_diff": 1.1496383479300634,
+    "sum_prob_pts": 22.99634165246741,
+    "top_push_up": [
+      {
+        "driver": "packaging_score",
+        "label": "packaging quality",
+        "prob_pts": 6.481391481482829
+      },
+      {
+        "driver": "temp_deviation",
+        "label": "storage temperature deviation",
+        "prob_pts": 5.9166968321232645
+      },
+      {
+        "driver": "handling_score",
+        "label": "handling quality",
+        "prob_pts": 4.221170554544348
+      },
+      {
+        "driver": "days_until_expiry",
+        "label": "days until expiry",
+        "prob_pts": 2.9629910492887968
+      },
+      {
+        "driver": "distribution_hours",
+        "label": "distribution transit time",
+        "prob_pts": 2.111875462081954
+      }
+    ],
+    "top_push_down": [
+      {
+        "driver": "days_since_receipt",
+        "label": "days since receipt",
+        "prob_pts": -2.1108443265672943
+      },
+      {
+        "driver": "category",
+        "label": "product category",
+        "prob_pts": -0.36875241499299183
+      },
+      {
+        "driver": "expiry_remaining_ratio",
+        "label": "remaining shelf-life ratio",
+        "prob_pts": -0.25832745605141283
+      },
+      {
+        "driver": "initial_quantity",
+        "label": "initial batch quantity",
+        "prob_pts": -0.006123396087074893
+      }
+    ],
+    "history_rows": 22,
+    "low_history_flag": false,
+    "plain_text": "Predicted spoilage risk 42.4% (typical batch: 19.4%). Main drivers: packaging quality raises risk (+6.5 pts), storage temperature deviation raises risk (+5.9 pts), handling quality raises risk (+4.2 pts)."
+  },
+  "whatif_and_optimizer": {
+    "region": "R1",
+    "status": "recommended",
+    "recommended_depth": 0.35,
+    "second_best_depth": 0.4,
+    "margin_per_unit": 0.6810615006062104,
+    "flat_curve": true,
+    "flat_curve_threshold_cv_profit_unit_mae": 1.833657585245831,
+    "n_supported_depths": 9,
+    "tier": "High",
+    "tier_edges": {
+      "edge1": 0.15,
+      "edge2": 0.25,
+      "edge3": 0.35
+    },
+    "predicted_profit_at_rec": 389.1452514676423,
+    "predicted_profit_per_unit_at_rec": 1.5200986385454778,
+    "confidence_level": "Low",
+    "confidence_reasons": "[\"support_edge\"]",
+    "global_caveat": "Advisory estimate. The observed-data backtest was inconclusive; see the validation report.",
+    "note": "Full per-depth what-if curve (s_hat at each of 0.10..0.75) was NOT recomputed here: it needs track_3b_regressor.joblib. Verified instead through the frozen optimizer outputs above."
+  },
+  "backtested_outcome": {
+    "markdown_applied": 1,
+    "actual_discount_pct": 0.64,
+    "followed_recommendation_tol_025": false,
+    "selling_price": 5.79,
+    "units_sold": 256,
+    "units_wasted": 0,
+    "waste_pct": 0.0,
+    "revenue": 1482.24,
+    "profit": -494.08,
+    "profit_margin_pct": -33.3,
+    "was_spoiled": 0,
+    "lane1_verdict": "inconclusive",
+    "lane1_profit_per_unit": -1.442074277390929,
+    "lane2_profit_per_unit_simulated": 1.783838006441359,
+    "lane2_n_batches": 5289,
+    "lane2_share_below_cv_mae_pct": 70.08886367933447
+  }
+}
