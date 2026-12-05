@@ -1,0 +1,13 @@
+lane,evidence,group_type,group,n,mean_gain_per_unit,median_gain_per_unit,mean_gain_per_batch,median_gain_per_batch
+Lane 2,"simulated / model-estimated, not observed",overall,all test R1 batches not already at the recommended depth,5289,1.783838006441359,0.7026240843929825,458.8738189887751,158.41883039177117
+Lane 2,"simulated / model-estimated, not observed",recommended tier,Low,2648,1.1267691548403422,0.43341806887692735,295.03826870046544,
+Lane 2,"simulated / model-estimated, not observed",recommended tier,Medium,2296,2.401754520546497,1.8555423271541729,611.2466476536989,
+Lane 2,"simulated / model-estimated, not observed",recommended tier,High,340,2.752832985754936,2.265627159847481,712.6001531587436,
+Lane 2,"simulated / model-estimated, not observed",recommended tier,Critical,5,0.12857994393734842,0.11084066504448753,3.1876051866287582,
+Lane 2,"simulated / model-estimated, not observed",profit-curve shape,clear peak,138,11.617784344968657,10.360873591583697,3060.8675934772473,
+Lane 2,"simulated / model-estimated, not observed",profit-curve shape,flat curve (neighbouring depths nearly equal),5151,1.5203775920137201,0.6743256192820599,389.16402654470414,
+Lane 2,"simulated / model-estimated, not observed",remaining-life tercile x grade,"shortest remaining life, grade AB",1853,2.927442940231474,2.336550053453773,743.3161019970039,
+Lane 2,"simulated / model-estimated, not observed",remaining-life tercile x grade,"shortest remaining life, grade C",317,2.944748975750161,2.451445691444132,762.9015026928428,
+Lane 2,"simulated / model-estimated, not observed",remaining-life tercile x grade,"middle, grade AB",1241,0.4457500975822647,0.25289332905632467,115.45847676377241,
+Lane 2,"simulated / model-estimated, not observed",remaining-life tercile x grade,"middle, grade C",401,0.7830306774314634,0.5137054290744416,203.34058211875347,
+Lane 2,"simulated / model-estimated, not observed",remaining-life tercile x grade,"longest remaining life, grade C",1477,1.4959450573845754,0.40978910977156646,394.6889452837441,
