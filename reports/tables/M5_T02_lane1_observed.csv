@@ -1,0 +1,9 @@
+lane,evidence,definition,outcome,difference_followed_minus_not_followed,ci95_low,ci95_high,verdict_on_profit_per_unit,n_followed,n_not_followed,strata_included,coverage_of_test_R1_pct
+Lane 1,"observed (historical data, followed vs not followed)",primary (|actual-rec| <= 0.025),Profit per initial unit ($),-1.442074277390929,-3.2436548232748983,0.36664218023761513,inconclusive,849,3992,8/15,78.4
+Lane 1,"observed (historical data, followed vs not followed)",primary (|actual-rec| <= 0.025),Sell-through (share of units sold),-0.11692374617383891,-0.13529135380627988,-0.09757492109186856,inconclusive,849,3992,8/15,78.4
+Lane 1,"observed (historical data, followed vs not followed)",primary (|actual-rec| <= 0.025),Waste share (units wasted / initial units),0.11692374617383891,0.09757492109186859,0.13529135380627988,inconclusive,849,3992,8/15,78.4
+Lane 1,"observed (historical data, followed vs not followed)",primary (|actual-rec| <= 0.025),Profit per batch ($),-163.33042969834975,-802.8157290717851,436.4154091691796,inconclusive,849,3992,8/15,78.4
+Lane 1,"observed (historical data, followed vs not followed)",sensitivity (|actual-rec| <= 0.05),Profit per initial unit ($),-1.284607663936807,-2.4502559248432996,0.260249654074959,inconclusive,1865,3109,9/15,80.5
+Lane 1,"observed (historical data, followed vs not followed)",sensitivity (|actual-rec| <= 0.05),Sell-through (share of units sold),-0.11994430102926884,-0.13485800760616617,-0.10354542377761242,inconclusive,1865,3109,9/15,80.5
+Lane 1,"observed (historical data, followed vs not followed)",sensitivity (|actual-rec| <= 0.05),Waste share (units wasted / initial units),0.11994430102926891,0.10354542377761246,0.13485800760616617,inconclusive,1865,3109,9/15,80.5
+Lane 1,"observed (historical data, followed vs not followed)",sensitivity (|actual-rec| <= 0.05),Profit per batch ($),-173.68147612159387,-599.3001391835893,308.13592113014903,inconclusive,1865,3109,9/15,80.5
